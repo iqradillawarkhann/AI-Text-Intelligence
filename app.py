@@ -1,4 +1,4 @@
-
+import os
 import gradio as gr
 
 from intelligence.sentiment import analyze_sentiment
@@ -91,4 +91,7 @@ with gr.Blocks(title="AI Text Intelligence System") as app:
 
 
 if __name__ == "__main__":
-    app.launch()
+    app.launch(
+        server_name="0.0.0.0",
+        server_port=int(os.environ.get("PORT", 7860))
+    )
